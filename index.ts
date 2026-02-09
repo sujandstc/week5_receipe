@@ -5,6 +5,8 @@ import createRecipe from "./controllers/createRecipe";
 import getSingleRecipe from "./controllers/getSingleRecipe";
 import updateRecipe from "./controllers/updateRecipe";
 import deleteRecipe from "./controllers/deleteRecipe";
+// access environment variable
+require("dotenv").config();
 
 const server = express();
 
@@ -13,9 +15,8 @@ server.use(express.json());
 server.listen(8000, async () => {
   console.log("Server started successfully!");
 
-  await mongoose.connect(
-    "mongodb+srv://admin:admin123@cluster0.0ohi3kp.mongodb.net/receipe",
-  );
+  // inject environment variable
+  await mongoose.connect(String(process.env.mongo_url));
 
   console.log("Database connected successfully!");
 });
