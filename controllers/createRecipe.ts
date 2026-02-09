@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
+import receipeModel from "../models/receipe.model";
 
-const createRecipe = (req: Request, res: Response) => {
+const createRecipe = async (req: Request, res: Response) => {
   console.log(req.body);
 
   const item = req.body.item;
@@ -19,9 +20,8 @@ const createRecipe = (req: Request, res: Response) => {
     });
   }
 
-  const db = mongoose.connection.db;
-
-  db?.collection("receipe").insertOne({
+  // create data on model directly..
+  await receipeModel.create({
     item: item,
     ingredients: ingredients,
   });

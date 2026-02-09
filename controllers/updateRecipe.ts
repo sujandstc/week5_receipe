@@ -1,27 +1,23 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
+import receipeModel from "../models/receipe.model";
 
 const updateRecipe = async (req: Request, res: Response) => {
   const id = req.params.id;
   const { item, ingredients } = req.body;
 
-  const db = mongoose.connection.db;
-
-  const data = await db?.collection("receipe").updateOne(
+  await receipeModel.updateOne(
     {
-      _id: new mongoose.Types.ObjectId(id.toString()),
+      _id: id,
     },
     {
-      $set: {
-        item,
-        ingredients,
-      },
+      item: item,
+      ingredients: ingredients,
     },
   );
 
   res.status(200).json({
     status: "Updated",
-    data: data,
   });
 };
 
